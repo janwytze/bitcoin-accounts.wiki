@@ -1,0 +1,1 @@
+### All the functions of the BitcoinUser model
