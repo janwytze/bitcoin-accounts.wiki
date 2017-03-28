@@ -1,6 +1,6 @@
 ### A list of all the facade functions
 
-`getAccount`  
+**getAccount**  
 Get a BitcoinUser model by name.  
   
 Parameters:
@@ -14,7 +14,7 @@ Example:
 $user = Bitcoin::getAccount('test');
 ```
 ***
-`findAccount`  
+**findAccount**  
 Get a BitcoinUser model by id.  
   
 Parameters:
@@ -28,7 +28,7 @@ Example:
 $user = Bitcoin::findAccount(1);
 ```
 ***
-`createAccount`  
+**createAccount**  
 Create a bitcoin user and return the BitcoinUser model.  
   
 Parameters:
@@ -42,7 +42,7 @@ Example:
 $user = Bitcoin::createAccount('test');
 ```
 ***
-`getOrCreateAccount`  
+**getOrCreateAccount**  
 Create a bitcoin user an return the BitcoinUser model, if the user already exists return the BitcoinUser model.  
   
 Parameters:
@@ -56,7 +56,7 @@ Example:
 $user = Bitcoin::getOrCreateAccount('test');
 ```
 ***
-`createAddress`  
+**createAddress**  
 Create a address for an user and return the BitcoinAddress model. If no BitcoinUser model is given the address will be used as a return address(Transaction change will go to these addresses).  
   
 Parameters:
@@ -71,7 +71,7 @@ $user = Bitcoin::getOrCreateAccount('test');
 $address = Bitcoin::createAddress($user)->address;
 ```
 ***
-`deleteAccount`  
+**deleteAccount**  
 Delete an account. 
   
 Parameters:
@@ -86,7 +86,7 @@ $user = Bitcoin::getAccount('test');
 Bitcoin::deleteAccount($user);
 ```
 ***
-`mergeAccount`  
+**mergeAccount**  
 Merge 2 accounts. The balance and addresses will be transferred to the first account, and the second account will get deleted.
   
 Parameters:
@@ -103,7 +103,7 @@ $user2 = Bitcoin::getAccount('test2');
 Bitcoin::mergeAccount($user1, $user2);
 ```
 ***
-`setAddressUser`  
+**setAddressUser**  
 Change the account from an address.
   
 Parameters:
