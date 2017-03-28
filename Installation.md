@@ -1,5 +1,3 @@
-# Installation
-
 Add this to your composer.json
 ```
 {
