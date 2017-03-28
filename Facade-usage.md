@@ -123,3 +123,129 @@ if ($user->addresses->count() > 0) {
 }
 ```
 ***
+
+**sendToUser**  
+Send bitcoins to an user.
+  
+Parameters:
+* fromuser: A BitcoinUser model.
+* touser: A BitcoinUser model.
+* amount: The amount of bitcoins to send.
+  
+Returns:  
+boolean
+
+Example:
+```
+$fromuser = Bitcoin::getAccount('test');
+$touser = Bitcoin::getAccount('test2');
+Bitcoin::sendToUser($fromuser, $touser, 0.001);
+
+```
+***
+**sendToAddress**  
+Send bitcoins to an address.
+  
+Parameters:
+* user: A BitcoinUser model.
+* address: The address where the bitcoins will go to.
+* amount: The amount of bitcoins to send.
+* fee(optional): The amount of fee. When null it will use the config fee.
+  
+Returns:  
+The txid
+
+Example:
+```
+$user = Bitcoin::getAccount('test');
+Bitcoin::sendToAddress($user, '18tEkjU2NKULpjq7RaW4x5CJoJ2UJw4Z2E', 0.001);
+
+```
+***
+**holdSendToAddress**  
+Set a transaction in the hold transactions. These will be send later.
+  
+Parameters:
+* user: A BitcoinUser model.
+* type: "mass" or "single" a mass transaction contains multiple transactions, so requires less memory.
+* address: The address where the bitcoins will go to.
+* amount: The amount of bitcoins to send.
+* fee(optional): The amount of fee. When null it will use the config fee.
+  
+Returns:  
+void  
+There is no txid because the transaction isn't send yet.
+
+Example:
+```
+$user = Bitcoin::getAccount('test');
+Bitcoin::holdSendToAddress($user, 'single', '18tEkjU2NKULpjq7RaW4x5CJoJ2UJw4Z2E', 0.001);
+
+```
+***
+**getRemovedUsersWithBalance**  
+Get all the removed users that have a balance. So no bitcoins will get waisted.
+  
+Returns:  
+void  
+An array with removed BitcoinUser models that have balance.
+
+Example:
+```
+$removedAccounts = Bitcoin::getRemovedUsersWithBalance();
+
+```
+***
+**emptyAccountToAddress**  
+Fully empty an account to an address.
+  
+Parameters:
+* user: A BitcoinUser model.
+* address: The address where the bitcoins will go to.
+* fee(optional): The amount of fee. When null it will use the config fee.
+  
+Returns:  
+The txid
+
+Example:
+```
+$user = Bitcoin::getAccount('test');
+Bitcoin::emptyAccountToAddress($user, '18tEkjU2NKULpjq7RaW4x5CJoJ2UJw4Z2E');
+
+```
+***
+**emptyAccountToUser**  
+Fully empty an account to an user.
+  
+Parameters:
+* user: A BitcoinUser model.
+* touser: A BitcoinUser model where to coins will go to.
+  
+Returns:  
+boolean
+
+Example:
+```
+$fromuser = Bitcoin::getAccount('test1');
+$touser = Bitcoin::getAccount('test2');
+Bitcoin::emptyAccountToAddress($fromuser, $touser);
+
+```
+***
+**validateAddress**  
+Validate a bitcoin address
+  
+Parameters:
+* address: The bitcoin address to validate.
+  
+Returns:  
+boolean  
+true is address is valid
+
+Example:
+```
+$valid = Bitcoin::validateAddress('18tEkjU2NKULpjq7RaW4x5CJoJ2UJw4Z2E');
+echo ($valid ? 'Address is valid' : 'Address is not valid');
+
+```
+***
